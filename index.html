@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hold the Angle — a 90-second placement trial</title>
+<meta name="description" content="A 90-second booth game that scores where you aimed before the peek, in degrees, not how fast you clicked.">
+<meta name="author" content="Lee Yebeen">
+<meta name="theme-color" content="#04060a">
+<!-- No favicon request: the page must not touch the network at all. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="shell">
+    <canvas id="stage" width="1600" height="900"
+            aria-label="Hold the Angle. A ninety second aim trial. Click to start."></canvas>
+    <noscript>
+      <p class="fallback">Hold the Angle needs JavaScript. Open this folder in a modern browser with scripting on.</p>
+    </noscript>
+  </main>
+
+  <script src="src/core.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/scene.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/game.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      function boot() {
+        var canvas = document.getElementById("stage");
+        if (!canvas || !window.HTA || !window.HTA.Game) { return; }
+        window.HTA.Game.init(canvas);
+      }
+      if (document.readyState === "complete" || document.readyState === "interactive") {
+        boot();
+      } else {
+        document.addEventListener("DOMContentLoaded", boot);
+      }
+    })();
+  </script>
+</body>
+</html>
