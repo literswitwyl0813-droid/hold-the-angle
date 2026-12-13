@@ -30,7 +30,7 @@ at the exact moment the head cleared the wall.
 No build step, no server, no network.
 
 ```
-git clone <this repository>
+git clone https://github.com/literswitwyl0813-droid/hold-the-angle.git
 open index.html        # or: just double-click index.html
 ```
 
